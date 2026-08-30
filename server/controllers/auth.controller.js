@@ -22,7 +22,7 @@ const generateAccessAndRefreshToken = async (userId) => {
 }
 
 const register = asyncHandler(async(req,res)=>{
-    const {email,password} = req.body;
+    const {email,password,role} = req.body;
 
     if(!email){
         API_ERROR(400,"Email is Required")
@@ -38,6 +38,7 @@ const register = asyncHandler(async(req,res)=>{
         {
             email,
             password,
+            role,
             isEmailverified :false,
         }
     );
@@ -59,7 +60,7 @@ const register = asyncHandler(async(req,res)=>{
 
 
 const login = asyncHandler(async(req,res) =>{
-    const {email,password} = req.body;
+    const {email,password,role} = req.body;
 
     if(!email){
         throw new API_ERROR(400,"Email is required")

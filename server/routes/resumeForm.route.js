@@ -1,12 +1,43 @@
-import verifyToken from "../middlewares/auth.middlewares.js";
-import validator from "../middlewares/validator.middlewares.js";
-import { createStudent,studentUpdate } from "../controllers/resumeForm.controller.js";
-
 import { Router } from "express";
+
+import verifyToken from "../middlewares/auth.middlewares.js";
+import {verifyRole} from "../middlewares/authorizationRole.middlewares.js"
+import {checkOwnership} from "../middlewares/checkOwnership.middleware.js"
+
+import {
+    createStudent,
+    studentUpdate
+} from "../controllers/resumeForm.controller.js";
+
 
 const router = Router();
 
-router.route('/createStudent').post(verifyToken,createStudent)
-router.route('/updateStudent').patch(verifyToken,studentUpdate);
+
+// ======================================================
+// CREATE STUDENT PROFILE
+// ======================================================
+
+router
+    .route("/createStudent")
+    .post(
+        verifyToken,
+        verifyRole("student"),
+        createStudent
+    );
+
+
+// ======================================================
+// UPDATE STUDENT PROFILE
+// ======================================================
+
+router
+    .route("/updateStudent")
+    .patch(
+        verifyToken,
+        verifyRole("student"),
+        checkOwnership,
+        studentUpdate
+    );
+
 
 export default router;

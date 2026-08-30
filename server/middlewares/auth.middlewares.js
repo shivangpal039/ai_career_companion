@@ -17,13 +17,15 @@ const verifyToken = asyncHandler(async(req,res,next) =>{
     try {
         const decodeToken = jwt.verify(token,process.env.ACCESS_TOKEN)
         
-        const User = await user.findById(decodeToken._id).select("-password");
+        const User = await user.findById(decodeToken._id).select("-password -refreshToken -createdAt -updatedAt -__v");
        
         if(!User){
             throw new API_ERROR(401,"unauthorize request");
         }
 
         req.user = User;
+
+        console.log(req.user)
         next();
         
 

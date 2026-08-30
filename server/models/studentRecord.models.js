@@ -9,21 +9,6 @@ const studentSchema = new Schema(
             ref : 'user',
             require : true,
         },
-        fullName : {
-            firstName :{
-                type: String,
-                require : true,
-                trim:true,
-            },
-            middleName :{
-                type : String,
-                trim : true,
-            },
-            lastName :{
-                type : String,
-                trim : true,
-            }
-        },
         phoneNo :{
             type : String,
             require : true,

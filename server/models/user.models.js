@@ -2,6 +2,7 @@ import mongoose, { Schema }  from "mongoose";
 import bcrypt from "bcrypt"
 import jwt from "jsonwebtoken"
 import crypto from "crypto"
+import { type } from "os";
 
 const userSchema = new Schema(
     {
@@ -11,16 +12,22 @@ const userSchema = new Schema(
                 localpath:String
             }
         },
+        fullname :{
+            type : String,
+            required: true,
+            unique: true,
+            trim : true,
+        },
         email :{
             type : String,
-            require: true,
+            required: true,
             unique: true,
             trim : true,
             
         },
         password :{
             type:String,
-            require: true,
+            required: true,
             trim:true
         },
         refreshToken :{
@@ -38,6 +45,11 @@ const userSchema = new Schema(
         },
         tokenExpiry :{
             type:Date,
+        },
+        role :{
+            type:String,
+            enum :["admin","student","recruiter"],
+            default :"student"
         }
 
     },

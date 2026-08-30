@@ -4,12 +4,19 @@ import { API_RESPONSE } from "../utils/api_response.js";
 import { API_ERROR } from "../utils/api_error.js";
 
 
+// ======================================================
+// CREATE STUDENT
+// ======================================================
 
+const createStudent = asyncHandler(async (req, res) => {
 
-const createStudent = asyncHandler( async (req,res) =>{
-
-   
-    const {fullName,phoneNo,linkedId,githubId,address} = req.body
+    const {
+        fullName,
+        phoneNo,
+        linkedId,
+        githubId,
+        address
+    } = req.body;
 
     const student = await Student.create({
         user: req.user._id,
@@ -18,43 +25,60 @@ const createStudent = asyncHandler( async (req,res) =>{
         linkedId,
         githubId,
         address
-    })
+    });
 
-    if(!student){
-        throw new API_ERROR(500,"Failed to fill entries")
-    };
+    if (!student) {
+        throw new API_ERROR(
+            500,
+            "Failed to fill entries"
+        );
+    }
 
-    return res.status(201)
-    .json(
-        new API_RESPONSE(201,student,'Basic Entry Filled SuccessFully')
-    )
+    return res.status(201).json(
+        new API_RESPONSE(
+            201,
+            student,
+            "Basic entry filled successfully"
+        )
+    );
 });
 
 
+// ======================================================
+// UPDATE STUDENT
+// ======================================================
 
-const studentUpdate = asyncHandler(async(req,res) =>{
+const studentUpdate = asyncHandler(async (req, res) => {
 
     const student = await Student.findOneAndUpdate(
-        {user : req.user._id},
+        {
+            _id: req.student._id,
+            user: req.user._id
+        },
         {
             $set: req.body
         },
         {
-            new:true,
-            runValidators:true,
+            new: true,
+            runValidators: true
         }
     );
 
-    if(!student){
-        throw new API_ERROR(400,"Student not found")
-    };
+    if (!student) {
+        throw new API_ERROR(
+            404,
+            "Student not found"
+        );
+    }
 
-    return res.status(200)
-    .json(
-        new API_RESPONSE(200,student,"Student details Updated Successfully")
-    )
+    return res.status(200).json(
+        new API_RESPONSE(
+            200,
+            student,
+            "Student details updated successfully"
+        )
+    );
 });
-
 
 
 export {

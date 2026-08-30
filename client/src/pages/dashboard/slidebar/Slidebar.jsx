@@ -33,7 +33,7 @@ export const Slidebar = () => {
     },
     {
         name: "Templates",
-        link: "/home/templates",
+        link: "/home/template",
         icon: LayoutTemplate
     },
     {
